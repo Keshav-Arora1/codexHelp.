@@ -1,0 +1,21 @@
+[package]
+name = "desktop-daemon"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+prost = "0.13"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "time", "sync"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+evdev = "0.12"
+
+[build-dependencies]
+prost-build = "0.13"
+
+[dev-dependencies]
+assert_matches = "1"

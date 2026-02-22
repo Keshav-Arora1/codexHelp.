@@ -1,0 +1,24 @@
+syntax = "proto3";
+package supertouchpad.protocol;
+
+// Compact wire message for high-rate pointer telemetry.
+message Frame {
+  uint64 seq = 1;
+  uint64 ts_ms = 2;
+  uint32 flags = 3;
+  repeated Movement moves = 4;
+}
+
+message Movement {
+  sint32 dx = 1; // encoded int16 range at source
+  sint32 dy = 2; // encoded int16 range at source
+  uint32 pressure = 3; // encoded uint8 at source
+  uint32 tool = 4; // encoded uint8 at source
+}
+
+message BenchEcho {
+  uint64 seq = 1;
+  uint64 client_ts_ms = 2;
+  uint64 server_rx_ts_ms = 3;
+  uint64 server_tx_ts_ms = 4;
+}

@@ -1,0 +1,11 @@
+# Rust
+**/target/
+
+# Android/Gradle
+**/.gradle/
+**/build/
+*.iml
+local.properties
+
+# Bench outputs
+benchmarks/latency-test/latency_results.csv
